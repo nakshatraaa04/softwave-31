@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HBD BABE!!! </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body class="gifts-page">
+    <header class="header">
+      <a class="btn ghost" href="index.html"> Back</a>
+      <h2 class="page-title">Click any gift to open </h2>
+    </header>
+
+    <img class="img-sticker left-cat" src="cat2.png" alt="cute cat sticker">
+
+    <main class="gifts-grid">
+      <div class="gift" data-gift="letter" tabindex="0">
+        <picture><img src="giftbox.jpeg" alt="letter gift"></picture>
+      </div>
+
+      <div class="gift" data-gift="heart" tabindex="0">
+        <picture><img src="giftbox.jpeg" alt="heart gift"></picture>
+       
+      </div>
+
+      <div class="gift" data-gift="song" tabindex="0">
+        <picture><img src="giftbox.jpeg" alt="song gift"></picture>
+      </div>
+      
+      
+      
+    </main>
+
+    <section id="modal-letter" class="modal" aria-hidden="true">
+      <div class="modal-content letter-card">
+        <button class="modal-close" data-close>✖</button>
+        <h3 class="script-title">A little Note💌</h3>
+        <div class="letter-body">
+          <p>
+            Hey you 💖
+Happy Birthdayyy 
+I don't even know where to start because you honestly make everything feel lighter and warmer just by being you.
+You're so special to me—like, in ways I can't even explain properly. You're my comfort, my smile on bad days
+and the reason my heart feels so full. Being with you makes my world softer, sweeter, and brighter, and I'm so grateful 
+for you every single day.
+Today is all about you. You deserve all the love, happiness, and good things in the world—and I promise I'll always try to give you everything you deserve and more. I’ll be right here, cheering for you, supporting you, annoying you a little 😌, and loving you in every way I can.
+Thank you for being you, for being mine, and for making my life so much better just by existing. I hope this year brings you everything you've been wishing for!!!!!!!! 
+          </p>
+        </div>
+        <div class="letter-hearts">
+          <button class="click-heart">💖</button>
+          <button class="click-heart">💖</button>
+          <button class="click-heart">💖</button>
+          <button class="click-heart">💖</button>
+          <button class="click-heart">💖</button>
+          <button class="click-heart">💖</button>
+        </div>
+        <div id="secret-message" class="secret-message" hidden>
+          You unlocked secret message🤭I LOVE YOU SMMMM MWAHHHHH💋💋💋
+        </div>
+      </div>
+    </section>
+
+    <section id="modal-heart" class="modal" aria-hidden="true">
+      <div class="modal-content heart-card">
+        <button class="modal-close" data-close>✖</button>
+        <h3 class="script-title" style="text-align:center; color:#c30d71">If Love had a Face</h3>
+        <img class="poster" src="Poster1.png" alt="If Love had a Face poster">
+      </div>
+    </section>
+
+    
+
+    <section id="modal-song" class="modal" aria-hidden="true">
+      <div class="modal-content song-card">
+        <button class="modal-close" data-close>✖</button>
+        <h3 class="script-title">A Song Just For You 🎵</h3>
+        <div class="album">
+          <img class="cover" src="us.png">
+          <div class="cd" id="cd">
+            <span class="cd-sticker heart">💖</span>
+            <span class="cd-sticker star">⭐</span>
+            <span class="cd-hole"></span>
+          </div>
+          <div class="album-info">
+            <p class="track-title">blue — yung kai</p>
+            <div class="controls">
+              <button id="songPlay" class="btn primary">Play</button>
+              <button id="songPause" class="btn ghost">Pause</button>
+            </div>
+          </div>
+        </div>
+        <audio id="songAudio" src="Blue.mpeg" preload="auto"></audio>
+        <div class="music-notes">
+          <span class="note">♪</span>
+          <span class="note">♫</span>
+          <span class="note">♩</span>
+          <span class="note">♬</span>
+        </div>
+      </div>
+    </section>
+
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle music">
+      🎶
+    </button>
+    <audio id="bgMusic" preload="none" src="Pretty_Boy.mp4"></audio>
+
+  </body>
+</html>

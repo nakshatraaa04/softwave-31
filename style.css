@@ -1,0 +1,328 @@
+
+:root{
+  --pink:#f8c8dc;
+  --lavender:#d8c8ff;
+  --blue:#cfe9ff;
+  --cream:#fff3d6;
+  --text:#3a2a3a;
+  --white:#ffffff;
+  --shadow: rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+  color:var(--text);
+  background: var(--cream);
+}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%;height:auto}
+
+
+.landing{
+  background: url('bg8.gif');
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.hero{
+  min-height:calc(100dvh - 60px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 20px;
+  gap:16px;
+}
+
+.title{
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight:700;
+  letter-spacing:0.5px;
+  color:#000000;
+  
+}
+.subtitle{
+  max-width:680px;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  opacity:0.9;
+  color:#121239;
+}
+.btn{
+  display:inline-block;
+  padding:12px 20px;
+  border-radius:999px;
+  border:2px solid transparent;
+  box-shadow: 0 8px 20px var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+  cursor:pointer;
+}
+.btn.primary{
+  background: linear-gradient(90deg, var(--pink), var(--lavender));
+  color:#000000;
+  border: 2px solid #000; 
+}
+.btn.ghost{
+  background:linear-gradient(90deg, var(--pink), var(--lavender));
+  border-color:#000000;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px var(--shadow)}
+.btn:active{transform:translateY(0)}
+
+
+/* Stickers */
+.stickers, .gift-stickers{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+.sticker{
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  font-size: clamp(20px, 4vw, 34px);
+  animation: float 6s infinite;
+  opacity:0.9;
+}
+
+
+/* Music toggle */
+.music-toggle{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  width:56px;height:56px;
+  border-radius:50%;
+  border:none;
+  background: radial-gradient(150px circle at 30% 30%, var(--blue), var(--pink));
+  box-shadow:0 10px 20px var(--shadow);
+  font-size:24px;
+  cursor:pointer;
+  transition: transform .2s ease;
+  font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Poppins", sans-serif;
+}
+.music-toggle:hover{transform:scale(1.06)}
+.music-toggle.playing{outline:3px solid #a07cff}
+
+/* Gifts page */
+.gifts-page{
+  background:#ffffff;
+  color:#000000;
+  overflow-x:hidden;
+}
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:18px 16px;
+}
+.page-title{
+  font-weight:700;
+  color:#c30d71;
+}
+.gifts-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 280px));
+  gap:28px;
+  justify-content:center;
+  padding:30px 20px 60px;
+}
+.gift{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  outline:none;
+}
+
+
+/* Modals */
+.modal{
+  position:fixed;inset:0;
+  display:none;
+  align-items:center;justify-content:center;
+  background: rgba(0,0,0,0.6);
+  padding:20px;
+  z-index:50;
+}
+.modal.open{display:flex;animation: fade .2s ease-out}
+@keyframes fade{
+  from{opacity:0}to{opacity:1}
+}
+.modal-content{
+  position:relative;
+  background: #ffffff;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+  max-width:800px;width:100%;
+  padding:22px;
+  animation: pop .25s ease-out;
+  color:var(--text);
+}
+@keyframes pop{
+  from{transform:translateY(10px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+.modal-close{
+  position:absolute;right:12px;top:12px;
+  border:none;background:transparent;font-size:20px;cursor:pointer;
+  color:#333;
+}
+
+/* Letter */
+.letter-card{background:#fffac0}
+.script-title{
+  font-family:"Lucida Calligraphy", cursive;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin:0 0 8px 0;
+  color:#c30d71;
+}
+.letter-body{
+  font-size:1.05rem;line-height:1.8;opacity:0.95;color:#1a1a57;
+}
+.letter-hearts{
+  margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;
+}
+.click-heart{
+  border:none;background:transparent;font-size:24px;cursor:pointer;
+  transition: transform .15s ease;
+  font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Poppins", sans-serif;
+}
+.click-heart:hover{transform:scale(1.2)}
+.secret-message{
+  margin-top:12px;
+  padding:14px 16px;border-radius:14px;
+  background: linear-gradient(90deg, #ff8dc1, #a78bfa);
+  text-align:center;font-weight:600;
+  animation: reveal .35s ease-out;
+  color:#fff;
+}
+@keyframes reveal{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Video 
+.video-frame{
+  background: linear-gradient(180deg, #121217, #181820);
+}
+.sparkle-wrap{
+  position:relative;
+}
+.sparkle{
+  position:absolute;font-size:22px;opacity:.9;
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+.sparkle.s1{left:6%;top:4%}
+.sparkle.s2{right:10%;top:8%}
+.sparkle.s3{left:12%;bottom:6%}
+@keyframes twinkle{
+  0%,100%{transform:scale(1);opacity:.9}
+  50%{transform:scale(1.2);opacity:.6}
+} */
+
+/* Song */
+.song-card{background:#ffffff}
+.album{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.album .cover{
+  width:160px;height:160px;object-fit:cover;border-radius:18px;
+  box-shadow: 0 10px 18px var(--shadow);
+  border:4px solid rgba(255,255,255,.8);
+  background:#f0f4ff;
+}
+.cd{
+  width:160px;height:160px;border-radius:50%;
+  background: conic-gradient(from 0deg, #93c3ff, #ff9fd0, #c7b6ff, #93c3ff);
+  position:relative;
+  box-shadow: 0 10px 20px var(--shadow);
+  animation: spin 8s linear infinite paused;
+}
+.cd.playing{animation-play-state: running}
+.cd-hole{
+  position:absolute;left:50%;top:50%;
+  width:30px;height:30px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:#fff;border:4px solid rgba(0,0,0,0.08);
+}
+.cd-sticker{
+  position:absolute;font-size:20px;
+  font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Poppins", sans-serif;
+}
+.cd-sticker.heart{left:18%;top:24%}
+.cd-sticker.star{right:16%;bottom:20%}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+.album-info .track-title{font-weight:700;margin:0 0 8px 0;color:var(--text)}
+.music-notes{
+  position:absolute;left:12px;bottom:12px;
+}
+.note{
+  display:inline-block;margin-right:8px;opacity:.8;
+  animation: float 5s ease-in-out infinite;
+  font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Poppins", sans-serif;
+}
+
+.img-sticker.left-cat{
+  position:fixed;
+  left:14px;
+  top:80%;
+  transform:translateY(-50%);
+  width:clamp(90px, 18vw, 160px);
+  height:auto;
+  pointer-events:none;
+  z-index:30;
+}
+
+.gift-title{
+  margin-top:8px;
+  font-weight:700;
+  color:#c30d71;
+  text-align:center;
+}
+
+/* Poster image in heart modal */
+.poster{
+  width:100%;
+  max-width:600px;
+  align-content: center;
+  height:auto;
+  border-radius:18px;
+  /* box-shadow: 0 10px 18px var(--shadow); */
+}
+
+
+/* Responsive */
+@media (max-width:900px){
+  .gifts-grid{grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+@media (max-width:700px){
+  .gifts-grid{grid-template-columns: 1fr}
+}
+
+/* Glitter overlay */
+
+.g-item{
+  position:absolute;
+  left:var(--x);
+  top:100%;
+  font-size:var(--size, 14px);
+  opacity:.85;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.08));
+  animation: glitter-up var(--dur, 12s) linear var(--delay, 0s) infinite, twinkle 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+  text-shadow:
+    0 0 6px rgba(255,255,255,.95),
+    0 0 14px rgba(167,139,250,.85),
+    0 0 24px rgba(255,141,193,.7);
+}
+@keyframes glitter-up{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  10%{opacity:.95}
+  50%{transform:translate3d(10px,-60vh,0) rotate(180deg);opacity:.8}
+  100%{transform:translate3d(-6px,-110vh,0) rotate(360deg);opacity:.25}
+}
